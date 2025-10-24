@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Form Registrasi</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <form class="registration-form" id="regForm">
+        <header class="form-header">
+          <h1>Form Registrasi</h1>
+          <p>Silakan lengkapi informasi di bawah ini</p>
+        </header>
+
+        <div class="form-body">
+          <div class="form-group">
+            <label for="firstName">Nama Depan</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              required
+              autocomplete="given-name"
+              class="form-control"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Nama Belakang</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              required
+              autocomplete="family-name"
+              class="form-control"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="score">Nilai Angka</label>
+            <input
+              type="number"
+              id="score"
+              name="score"
+              required
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <footer class="form-footer">
+          <button type="submit" class="btn-submit" id="submitBtn">
+            Submit
+          </button>
+        </footer>
+      </form>
+    </main>
+
+    <script>
+      document
+        .getElementById("regForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const first = (
+            document.getElementById("firstName").value || ""
+          ).trim();
+          const last = (document.getElementById("lastName").value || "").trim();
+          const scoreRaw = document.getElementById("score").value;
+          const score = parseFloat(scoreRaw);
+          let grade = "N/A";
+
+          if (!isNaN(score)) {
+            // Konversi nilai angka ke nilai huruf (contoh skala)
+            if (score >= 85) grade = "A";
+            else if (score >= 70) grade = "B";
+            else if (score >= 55) grade = "C";
+            else if (score >= 40) grade = "D";
+            else grade = "E";
+          }
+
+          console.log("Nama Lengkap : " + first + " " + last + ".");
+          console.log("Nilai Angka : " + (isNaN(score) ? "" : score));
+          console.log("Nilai Huruf : " + grade);
+        });
+    </script>
+  </body>
+</html>
